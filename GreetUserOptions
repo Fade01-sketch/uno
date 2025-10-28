@@ -1,0 +1,187 @@
+import java.util.Scanner;
+public class UserOptions {
+    public static void main(String[] args) {
+
+        Scanner flower = new Scanner(System.in);
+
+        System.out.print("Please Enter your Name: ");
+        String name = flower.nextLine();
+
+        System.out.println();
+
+        System.out.println("Hello, " + name + ". Welcome to Java World! (^-^)");
+
+        System.out.println();
+
+        if (!askYN(flower, "Would you like to continue?")) {
+            System.out.println("Goodbye!");
+            return;
+        }
+
+        if (!askYN(flower, "Are you a student?")) {
+            System.out.println("Goodbye!");
+            return;
+        }
+
+        int age = askAge(flower);
+        if (age < 18) {
+            System.out.println("You are underage. You cannot proceed further into the next step. (>.<)");
+            return;
+        }
+
+        if (!askYN(flower, "Would you like to proceed?")) {
+            System.out.println("Goodbye!");
+            return;
+        }
+
+        System.out.println();
+  
+        System.out.println("Choose an option below:");
+
+        System.out.println();
+
+        System.out.println("Option 1 - Compute Grade");
+        System.out.println("Option 2 - Not Available");
+        System.out.println("Option 3 - Not Available");
+        System.out.println("Option 4 - Not Available");
+        System.out.println("Option 5 - Not Available");
+
+        System.out.println();
+
+        int option = askOpt(flower, 1, 5);
+
+        System.out.println();
+
+        switch (option) {
+            case 1:
+                System.out.println("Great! You chose Option 1."); 
+                System.out.println("Now, This program will compute your final grade and determine if you pass or fail.");
+                System.out.println();
+
+                int ass_scr = askScr(flower, "Assignment");
+                int quiz_scr = askScr(flower, "Quiz");
+                int lab_scr = askScr(flower, "Lab");
+                int mterm_scr = askScr(flower, "Midterm Exam");
+
+                float final_grade = (ass_scr * 0.15f) + (quiz_scr * 0.20f) + (lab_scr * 0.30f) + (mterm_scr * 0.35f);
+
+                System.out.println();
+
+                System.out.println("Your Final Grade is: " + final_grade + "%");
+
+                System.out.println();
+
+                if (final_grade >= 75)
+                    System.out.println("CONGRATULATIONS, " + name + "! You PASSED! (^-^) ");
+                else
+                    System.out.println("You have Failed. (T-T)");
+                break;
+
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                System.out.println("Option " + option + " - Feature not available yet.");
+                System.out.println("End of Program. ^^");
+                break;
+
+            default:
+                System.out.println("Invalid choice. Closing Program.");
+        }
+
+        flower.close();
+    }
+
+// Below are mini programs:
+
+//Mini Program 1
+
+    public static boolean askYN(Scanner flower, String question)
+    {
+        String answer = "";
+        while (true)
+        {
+            System.out.print(question + " (Yes/No): ");
+            answer = flower.nextLine().trim().toLowerCase();
+
+            if (answer.matches("yes|yep|yup|yeah|ok|okay|sure|alright|go|go ahead"))
+                return true;
+            else if (answer.matches("no|nope|nah|not|nah uh"))
+                return false;
+            else
+                System.out.println("Invalid Input. Please answer with 'Yes' or 'No' (>.<)");
+        }
+    }
+
+//Mini Program 2
+
+    public static int askAge(Scanner flower)
+    {
+        int age = 0;
+        while (true)
+        {
+            System.out.print("Please Enter your age: ");
+            if (flower.hasNextInt())
+            {
+                age = flower.nextInt();
+
+                flower.nextLine();
+
+                return age;
+            } else {
+                System.out.println("Invalid input. Please enter a valid number. (>.<)");
+
+                flower.nextLine();
+            }
+        }
+    }
+
+//Mini Program 3
+
+    public static int askScr(Scanner flower, String subject)
+    {
+        int score = 0;
+        while (true)
+        {
+            System.out.print("Enter score for " + subject + ": ");
+            if (flower.hasNextInt())
+            {
+                score = flower.nextInt();
+
+                flower.nextLine();
+
+                return score;
+            } else {
+                System.out.println("Invalid input. Please enter a valid number. (>.<)");
+
+                flower.nextLine();
+            }
+        }
+    }
+
+//Mini Program 4
+
+    public static int askOpt(Scanner flower, int min, int max)
+    {
+        int option = 0;
+        while (true)
+        {
+            System.out.print("Enter your choice (" + min + "-" + max + "): ");
+            if (flower.hasNextInt())
+            {
+                option = flower.nextInt();
+
+                flower.nextLine();
+
+                if (option >= min && option <= max)
+                    return option;
+                else
+                    System.out.println("Please enter a number between " + min + " and " + max + ". (>.<)");
+            } else {
+                System.out.println("Invalid input. Please enter a valid number. (>.<)");
+
+                flower.nextLine();
+            }
+        }
+    }
+}
